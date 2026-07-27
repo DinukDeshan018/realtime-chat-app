@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-Time Chat App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar for Online Users -->
+        <div class="sidebar">
+            <h3>Online Users (<span id="userCount">0</span>)</h3>
+            <ul id="usersList"></ul>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-container">
+            <div class="chat-header">
+                <h2>Live Chat 💬</h2>
+                <div class="user-setup">
+                    <input type="text" id="usernameInput" placeholder="Enter your name..." />
+                    <button id="joinBtn">Join</button>
+                </div>
+            </div>
+            
+            <ul id="messages"></ul>
+            
+            <div id="typingIndicator" class="typing-indicator hidden"></div>
+
+            <form id="chatForm">
+                <input id="messageInput" autocomplete="off" placeholder="Type a message..." disabled />
+                <button id="sendBtn" disabled>Send</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Import Socket.io client script automatically served by backend -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>
